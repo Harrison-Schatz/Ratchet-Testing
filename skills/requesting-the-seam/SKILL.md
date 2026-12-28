@@ -1,6 +1,6 @@
 ---
 name: requesting-the-seam
-description: Use the moment a behavior cannot be tested without a production-source change — no injection point, a hardwired dependency (network/DB/clock/filesystem in a constructor), global state, "I'd have to edit the source to reach this" — typically hit from `backfilling-the-gap`, `pinning-the-bug`, or `characterizing-the-behavior`. Also use when harvest finds an open seam request whose seam has since landed. Production source is read-only, always; this is the no-apologies path around that wall.
+description: Use the moment a behavior cannot be tested without a production-source change — no injection point, a hardwired dependency (network/DB/clock/filesystem in a constructor), global state, "I'd have to edit the source to reach this" — typically hit from `backfilling-the-gap`, `pinning-the-bug`, or `characterizing-the-behavior`. Also use when harvest finds an open seam request whose seam has since landed. Production source is read-only; this is the no-apologies path around that wall.
 ---
 
 # Requesting the Seam
