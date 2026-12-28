@@ -48,7 +48,7 @@ updated: 2026-08-14 09:12
 | 2026-08-14-pin-refresh-204 | R2 | pin | building | 2/4 | state/2026-08-14-pin-refresh-204.md | worklog/2026-08-14-pin-refresh-204.md |
 ```
 
-`class` ∈ R0–R3 (from `sizing-the-tests`); `type` ∈ harden | pin | backfill | characterize | audit; `phase` ∈ sizing | building | proving | recording (the spine beats a claimed task walks). The row is an index: NEXT ACTION lives only in the state file, so it has one place to go stale.
+`class` ∈ R0–R3 (from `sizing-the-tests`); `type` ∈ harden | pin | backfill | characterize | audit; `phase` ∈ sizing | building | proving | recording | done (the spine beats a claimed task walks). The row is an index: NEXT ACTION lives only in the state file, so it has one place to go stale.
 
 ## state/<task-id>.md — the snapshot (overwrite at every phase boundary and step)
 
@@ -57,7 +57,7 @@ updated: 2026-08-14 09:12
 updated: 2026-08-14 09:12
 class: R2
 type: pin
-phase: building        # sizing | building | proving | recording
+phase: building        # sizing | building | proving | recording | done
 step: 2 of 4
 behaviors: auth/valid-login#pin-refresh-204
 
@@ -73,7 +73,7 @@ evidence: evidence/auth--valid-login.md
 net rows: NET.md → auth/valid-login
 ```
 
-"Next action" is the most important line in the system: ONE imperative sentence a stranger could execute. "Continue testing" is a violation. A task with no work left does not idle — it lands (`landing-the-tests`): roster row cleared, state file removed, worklog kept as the permanent record.
+"Next action" is the most important line in the system: ONE imperative sentence a stranger could execute. "Continue testing" is a violation. A task with no work left does not idle — it lands (`landing-the-tests`): roster row cleared, state file kept and marked `phase: done`, worklog kept as the permanent record.
 
 ## worklog/<task-id>.md — append-only, 1–4 lines per entry
 
@@ -96,7 +96,7 @@ red; restored clean, suite green. Outputs: evidence/auth--valid-login.md (2026-0
 | Red demo witnessed | `evidence/` entry (`proving-by-failure`); worklog `proof` pointing at it |
 | Sizing contradicted mid-task | worklog `escalation`; re-run `sizing-the-tests` |
 | Waiting on a human or a seam | state file `blocked` + worklog `blocked` (seam requests: `requesting-the-seam`) |
-| Task landed | worklog `done`; roster row cleared; state file removed — atomically with the NET.md row and evidence (`landing-the-tests`) |
+| Task landed | worklog `done`; roster row cleared; state file `phase: done` — atomically with the NET.md row and evidence (`landing-the-tests`) |
 | Quarantine opened | FLAKES.md entry (`quarantining-the-flake`); worklog `quarantine`; NET.md row → suspended (`mapping-the-net`) |
 | Quarantine disposed | FLAKES.md disposition; worklog `disposition` |
 | Sweep run | dated mutation-audit entries in `evidence/` + worklog `evidence` (`auditing-the-suite`) |

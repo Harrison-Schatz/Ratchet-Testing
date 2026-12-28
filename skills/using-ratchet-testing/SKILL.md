@@ -59,7 +59,7 @@ ORIENT (+ HARVEST) → SIZE (against RISKS.md) → BUILD (battery-scaled) → PR
 
 | Zone | Access |
 |---|---|
-| Production source, `.ratchet/` | **read-only, always** |
+| Production source, `.ratchet/` | **read-only** — one exception, in production source: the temporary break that proves a test, never committed and undone at once (`proving-by-failure`) |
 | Project test paths | read-write |
 | `.ratchet-testing/` | read-write (its own state) |
 
@@ -79,7 +79,7 @@ Routing costs one table lookup; skipping it costs the predictability everything 
 
 - **No `RISKS.md`, or it's unapproved** → `defining-the-risks`. Nothing above R0 may be classified; no other task is legal first.
 - **Roster lists an active task** → `resuming-test-work`. Do not start new work over it.
-- **The write you're about to make lands in production source or `.ratchet/`** → stop. If a seam is missing, `requesting-the-seam`.
+- **The write you're about to make lands in production source or `.ratchet/`, and is not `proving-by-failure`'s temporary break** → stop. If a seam is missing, `requesting-the-seam`.
 - **The test file belongs to an active main-ratchet task** → off-limits until that task lands.
 
 ## Rationalization check

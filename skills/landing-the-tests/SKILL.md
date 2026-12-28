@@ -47,7 +47,7 @@ Then commit. Test-only commits usually land directly on the default branch. If t
 ## Step 4 — Close the record
 
 1. Worklog `done` entry: task-id, commit SHA, behavior IDs touched, evidence pointers (formats: `keeping-test-state`).
-2. Clear the task's row from the `.ratchet-testing/STATE.md` roster; archive/delete `state/<task-id>.md`. The roster holds ACTIVE tasks only — a landed task's permanent record is its worklog.
+2. Clear the task's row from the `.ratchet-testing/STATE.md` roster; `state/<task-id>.md` stays, marked `phase: done`, like every file under `.ratchet-testing/`. The roster holds ACTIVE tasks only — a landed task's permanent record is its worklog.
 3. Rows this land could not flip (a gap left open, a seam still pending) stay honest in `NET.md` — `mapping-the-net` owns the vocabulary; never mark `protected` on hope.
 
 ## Stop conditions

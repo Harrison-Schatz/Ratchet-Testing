@@ -15,7 +15,7 @@ Confirmed flake = **same test, same code, different verdicts.** Rerun the test o
 
 - Different verdicts across runs → confirmed. Proceed to Step 2.
 - Consistently red → not a flake — the net may have caught a real break. Report it; **never quarantine a genuine regression to make the suite green.**
-- One odd failure that won't reproduce → a suspicion, not a confirmation. Worklog a `surprise` entry and watch.
+- One failure that you cannot rerun on the same commit and tree (the code has changed since) → a suspicion, not a confirmation. Worklog a `surprise` entry and watch.
 
 ## Step 2 — Quarantine on first confirmation, immediately
 

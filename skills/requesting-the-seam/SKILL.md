@@ -11,7 +11,7 @@ description: Use the moment a behavior cannot be tested without a production-sou
 
 ## The refusal, restated
 
-Production source and `.ratchet/` are **read-only, always**. You do not add the constructor arg yourself, you do not sneak a "no behavior change" refactor commit, you do not fake a seam by monkeypatching internals from the test side.
+Production source and `.ratchet/` are **read-only** (zones: `using-ratchet-testing`). You do not add the constructor arg yourself, you do not sneak a "no behavior change" refactor commit, you do not fake a seam by monkeypatching internals from the test side.
 
 ## Step 1 — Name the blocker precisely
 
