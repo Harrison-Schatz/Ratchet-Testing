@@ -32,7 +32,7 @@ Three write-zones, enforced by rule:
 
 | Zone | Access |
 | --- | --- |
-| Production source, `.ratchet/` | **read-only** — one exception, in production source: the temporary break that proves a test, never committed and undone at once |
+| Production source, `.ratchet/` | **read-only**, except `proving-by-failure`'s temporary break in production source |
 | Project test paths | read-write |
 | `.ratchet-testing/` | read-write (its own state) |
 

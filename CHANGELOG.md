@@ -7,7 +7,7 @@
 
 ### Fixed
 - A test that fails once and then passes on the same code now always counts as flaky. Before, one line said so and another called it only a suspicion. (#9)
-- An agent now corrects the map of protected behaviors (`NET.md`) as soon as it finds that the map claims too much. Before, one line allowed changes only when a task was landing, although four skills need them earlier. (#9)
+- An agent now corrects the map of protected behaviors (`NET.md`) as soon as it finds that the map claims too much. Before, one line allowed changes only when a task was landing, although other skills need them earlier. (#9)
 - The rule that production code is read-only now names its one exception, the temporary break that proves that a test can fail. Before, only the skill that makes the break named it, so an agent could refuse that step. (#9)
 - The README now gives the right number of skills, seventeen. (#9)
 

@@ -53,7 +53,7 @@ Deliberate non-protection is minimality; accidental non-protection is a gap. NET
 
 ## Who writes it, and when
 
-A row flips to `protected` only at RECORD, per `landing-the-tests` atomicity. Every other change — a new `gap` or `R0(<reason>)` row, a flip to `suspended`, a false `protected` going back to `gap` — is written the moment the skill that finds it knows it, because until then the map claims too much.
+A row flips to `protected` only at RECORD, per `landing-the-tests` atomicity. Every other change is written as soon as it is known, including a false `protected` going back to `gap`.
 
 The map is a claim until checked: audits (`auditing-the-suite`) mutation-sample rows and re-prove them; resumes (`resuming-test-work`) verify touched rows against the actual test files. Expect to be audited; write rows you'd survive.
 

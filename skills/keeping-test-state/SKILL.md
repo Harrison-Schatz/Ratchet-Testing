@@ -105,7 +105,7 @@ red; restored clean, suite green. Outputs: evidence/auth--valid-login.md (2026-0
 
 - About to write under `.ratchet/` or production source → stop. That is a zone violation, not state-keeping. Untestable without a prod change → `requesting-the-seam`.
 - About to flip a NET.md status by hand "while updating state" → stop; NET.md changes go through `mapping-the-net`, and `protected` without an evidence/ pointer is illegal.
-- Roster row with no state file, or state file with no row → reconcile before any new work (`resuming-test-work` has the procedure).
+- Roster row with no state file, or a state file with no row that does not say `phase: done` → reconcile before any new work (`resuming-test-work` has the procedure).
 
 ## Rationalization check
 

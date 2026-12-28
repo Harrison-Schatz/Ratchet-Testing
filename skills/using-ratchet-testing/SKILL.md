@@ -59,7 +59,7 @@ ORIENT (+ HARVEST) → SIZE (against RISKS.md) → BUILD (battery-scaled) → PR
 
 | Zone | Access |
 |---|---|
-| Production source, `.ratchet/` | **read-only** — one exception, in production source: the temporary break that proves a test, never committed and undone at once (`proving-by-failure`) |
+| Production source, `.ratchet/` | **read-only**, except `proving-by-failure`'s temporary break in production source |
 | Project test paths | read-write |
 | `.ratchet-testing/` | read-write (its own state) |
 
@@ -88,5 +88,5 @@ Routing costs one table lookup; skipping it costs the predictability everything 
 |---|---|
 | "This test is tiny — no need to size it." | Sizing is one lookup against `RISKS.md` and one worklog line. The judgment already happened, on record; you are only reading it. |
 | "The new test passes, so it works." | A test that cannot fail also passes. Only a witnessed red (`proving-by-failure`) puts it in the net. |
-| "I'll fix this production bug while I'm in here." | Production source is read-only, always. Record it in `.ratchet-testing/issues/` and leave the fix to the main ratchet. |
+| "I'll fix this production bug while I'm in here." | You never fix production source. Record it in `.ratchet-testing/issues/` and leave the fix to the main ratchet. |
 | "That flake will probably pass on rerun." | A confirmed flake is corrupted evidence — quarantine now (`quarantining-the-flake`), or every green run's authority decays. |
