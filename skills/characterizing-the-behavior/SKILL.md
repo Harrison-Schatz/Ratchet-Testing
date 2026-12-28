@@ -5,7 +5,7 @@ description: Use when harvest surfaces a brief or plan naming legacy behavior so
 
 # Characterizing the Behavior
 
-You cannot protect a behavior nobody has written down; a characterization test writes it down as executable fact. It asserts what the code *actually does right now* — not what it should do — so every future diff in behavior is one somebody chose. This is the parent's `characterizing-legacy-code` discipline, re-scoped to this system's boundary: production source stays read-only, always.
+You cannot protect a behavior nobody has written down; a characterization test writes it down as executable fact. It asserts what the code *actually does right now* — not what it should do — so every future diff in behavior is one somebody chose. This is the parent's `characterizing-legacy-code` discipline, re-scoped to this system's boundary: production source stays read-only (zones: `using-ratchet-testing`).
 
 **Prevents:** untested legacy behavior — the catalog's un-numbered charge for this skill: blind change to behavior nobody pinned. (#9's owners are `mapping-the-net` and `backfilling-the-gap`.)
 

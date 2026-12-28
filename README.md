@@ -32,7 +32,7 @@ Three write-zones, enforced by rule:
 
 | Zone | Access |
 | --- | --- |
-| Production source, `.ratchet/` | **read-only, always** |
+| Production source, `.ratchet/` | **read-only**, except `proving-by-failure`'s temporary break in production source |
 | Project test paths | read-write |
 | `.ratchet-testing/` | read-write (its own state) |
 
@@ -220,7 +220,7 @@ Load **`using-ratchet-testing`** first — it routes every task and makes the re
 | --- | --- |
 | `keeping-test-state` / `resuming-test-work` | context loss between sessions — the parent's discipline, pointed at `.ratchet-testing/` |
 
-Sixteen skills. Each declares which failure mode it prevents; a skill that prevents nothing gets deleted.
+Seventeen skills, the router included. Each declares which failure mode it prevents; a skill that prevents nothing gets deleted.
 
 ## Open questions
 

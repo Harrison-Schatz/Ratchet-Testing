@@ -1,6 +1,6 @@
 ---
 name: requesting-the-seam
-description: Use the moment a behavior cannot be tested without a production-source change — no injection point, a hardwired dependency (network/DB/clock/filesystem in a constructor), global state, "I'd have to edit the source to reach this" — typically hit from `backfilling-the-gap`, `pinning-the-bug`, or `characterizing-the-behavior`. Also use when harvest finds an open seam request whose seam has since landed. Production source is read-only, always; this is the no-apologies path around that wall.
+description: Use the moment a behavior cannot be tested without a production-source change — no injection point, a hardwired dependency (network/DB/clock/filesystem in a constructor), global state, "I'd have to edit the source to reach this" — typically hit from `backfilling-the-gap`, `pinning-the-bug`, or `characterizing-the-behavior`. Also use when harvest finds an open seam request whose seam has since landed. Production source is read-only; this is the no-apologies path around that wall.
 ---
 
 # Requesting the Seam
@@ -11,7 +11,7 @@ description: Use the moment a behavior cannot be tested without a production-sou
 
 ## The refusal, restated
 
-Production source and `.ratchet/` are **read-only, always**. You do not add the constructor arg yourself, you do not sneak a "no behavior change" refactor commit, you do not fake a seam by monkeypatching internals from the test side.
+Production source and `.ratchet/` are **read-only** (zones: `using-ratchet-testing`). You do not add the constructor arg yourself, you do not sneak a "no behavior change" refactor commit, you do not fake a seam by monkeypatching internals from the test side.
 
 ## Step 1 — Name the blocker precisely
 

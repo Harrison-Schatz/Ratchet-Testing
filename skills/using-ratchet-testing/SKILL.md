@@ -59,7 +59,7 @@ ORIENT (+ HARVEST) → SIZE (against RISKS.md) → BUILD (battery-scaled) → PR
 
 | Zone | Access |
 |---|---|
-| Production source, `.ratchet/` | **read-only, always** |
+| Production source, `.ratchet/` | **read-only**, except `proving-by-failure`'s temporary break in production source |
 | Project test paths | read-write |
 | `.ratchet-testing/` | read-write (its own state) |
 
@@ -79,7 +79,7 @@ Routing costs one table lookup; skipping it costs the predictability everything 
 
 - **No `RISKS.md`, or it's unapproved** → `defining-the-risks`. Nothing above R0 may be classified; no other task is legal first.
 - **Roster lists an active task** → `resuming-test-work`. Do not start new work over it.
-- **The write you're about to make lands in production source or `.ratchet/`** → stop. If a seam is missing, `requesting-the-seam`.
+- **The write you're about to make lands in production source or `.ratchet/`, and is not `proving-by-failure`'s temporary break** → stop. If a seam is missing, `requesting-the-seam`.
 - **The test file belongs to an active main-ratchet task** → off-limits until that task lands.
 
 ## Rationalization check
@@ -88,5 +88,5 @@ Routing costs one table lookup; skipping it costs the predictability everything 
 |---|---|
 | "This test is tiny — no need to size it." | Sizing is one lookup against `RISKS.md` and one worklog line. The judgment already happened, on record; you are only reading it. |
 | "The new test passes, so it works." | A test that cannot fail also passes. Only a witnessed red (`proving-by-failure`) puts it in the net. |
-| "I'll fix this production bug while I'm in here." | Production source is read-only, always. Record it in `.ratchet-testing/issues/` and leave the fix to the main ratchet. |
+| "I'll fix this production bug while I'm in here." | You never fix production source. Record it in `.ratchet-testing/issues/` and leave the fix to the main ratchet. |
 | "That flake will probably pass on rerun." | A confirmed flake is corrupted evidence — quarantine now (`quarantining-the-flake`), or every green run's authority decays. |
